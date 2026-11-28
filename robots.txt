@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hdhdhdhdh1551.github.io/migulu-games/sitemap.xml
