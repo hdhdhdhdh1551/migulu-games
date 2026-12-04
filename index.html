@@ -31,6 +31,7 @@
 /* ============ v95（一笔画成：v94 是逐字升起，用户要一笔写完；改成整词从左到右一笔扫出来（clip-path 一次扫过），笔尖小光点跟着画，笔到哪字到哪；只动裁剪和位置，不动透明度；其余不动） ============ */
 /* ============ v96（流光引擎页也要一笔画你好：菜单里流光引擎页头加一个同样的多语言一笔画问候语（第一句你好，第二句日语），笔是苹果蓝；问候语逻辑改成两处共用，各转各的，首页那个点开始后照样停；其余不动） ============ */
 /* ============ v97（试玩也要一笔画你好：流光引擎页的试玩先出一笔画多语言你好（整框盖住，点一下进剧情，再玩一次回到你好），只在你好显示时轮换；其余不动） ============ */
+/* ============ v98（谜语小丑上架主页：主站新增 Riddle Joker 放第一位，完整版 v1.0.39 code 41，爱发电购买（购买链接已通，不锁住）；测试页删谜语小丑；FAQ 删“为什么没有谜语小丑”；开发中删谜语小丑；新闻加一条；其余不动） ============ */
 /* ============ v59（新增测试页：谜语小丑干净版 + 甜蜜女友三 debug 测试版，仅供测试，未正式发布） ============ */
 /* ============ v60（布局收紧 + 修逻辑 bug：间距节奏统一、奇数展示卡占满一行、长标题不换行、切页瞬间回顶、Hero 收缩改 CSS 过渡、图片占位每次渲染都装、QQ 数字校验、版本切换存档、删死 Observer） ============ */
 /* ============ v21（3D 模表试玩：可旋转模型 + 表盘上能玩一小段） ============ */
@@ -865,7 +866,7 @@ a,.btn,button{transition:background-color .2s ease,color .2s ease,opacity .2s ea
         <button class="btn btn-link" data-go="games" data-spring>浏览全部游戏 ›</button>
       </div>
       <p class="byline" id="heroCurrent" data-reveal>请选择你的手表</p>
-      <p class="hero-stats" data-reveal>4 款游戏 · 4 种机型 · 26 个安装包</p>
+      <p class="hero-stats" data-reveal>5 款游戏 · 4 种机型 · 30 个安装包</p>
       <figure class="hero-shot" data-reveal>
         <div class="demo-wrap">
           <div class="model-stage" id="modelStage">
@@ -942,7 +943,7 @@ a,.btn,button{transition:background-color .2s ease,color .2s ease,opacity .2s ea
       </div>
       <div class="home-tile home-tile-games" data-go="games" data-spring>
         <b>全部游戏</b>
-        <p>3 款游戏 · 全部免费</p>
+        <p>5 款游戏</p>
         <span class="home-tile-go">浏览全部 ›</span>
       </div>
     </div>
@@ -959,25 +960,25 @@ a,.btn,button{transition:background-color .2s ease,color .2s ease,opacity .2s ea
         <div class="cat-shape"><div class="shape shape-long"></div></div>
         <h3>长表</h3>
         <p>手环 9 Pro · 10 Pro<br>336 × 480</p>
-        <span class="go">2 款游戏 &gt;</span>
+        <span class="go">4 款游戏 &gt;</span>
       </article>
       <article class="cat" data-go="round" data-reveal data-spring data-tilt>
         <div class="cat-shape"><div class="shape shape-round"></div></div>
         <h3>圆表</h3>
         <p>小米手表 S3 / S4 / S5<br>466 × 466</p>
-        <span class="go">3 款游戏 &gt;</span>
+        <span class="go">5 款游戏 &gt;</span>
       </article>
       <article class="cat" data-go="capsule" data-reveal data-spring data-tilt>
         <div class="cat-shape"><div class="shape shape-capsule"></div></div>
         <h3>胶囊表</h3>
         <p>手环 8 / 9 / 10 / 11<br>192 × 490</p>
-        <span class="go">3 款游戏 &gt;</span>
+        <span class="go">5 款游戏 &gt;</span>
       </article>
       <article class="cat" data-go="rw6" data-reveal data-spring data-tilt>
         <div class="cat-shape"><div class="shape shape-rw6"></div></div>
         <h3>红米 Watch 6</h3>
         <p>红米 Watch 5 / 6<br>432 × 514</p>
-        <span class="go">1 款游戏 &gt;</span>
+        <span class="go">4 款游戏 &gt;</span>
       </article>
     </div>
     <p class="home-note">免费 · 全中文 · 手环 9 Pro 与 10 Pro 共用同一安装包</p>
@@ -997,6 +998,7 @@ a,.btn,button{transition:background-color .2s ease,color .2s ease,opacity .2s ea
       <p>新版本与新机型，第一时间在这里。</p>
     </div>
     <div class="news-list card" data-reveal>
+      <div class="news-row"><span class="news-date">12-04</span><div><b>谜语小丑上架（爱发电购买）</b><p>最新发布，放首页第一位。完整版 v1.0.39 code 41，全新流光引擎，一个包适配全部表型，需导入器补 CG。只在爱发电购买，站内不直接下载。</p></div></div>
       <div class="news-row"><span class="news-date">12-02</span><div><b>甜蜜女友三上架（爱发电购买）</b><p>最新作品，即将发布，放首页第一位。干净版 v1.0.4 是导入器之前那个版本；完整版 v1.0.19，全新流光引擎，一个包适配全部表型。只在爱发电购买，暂未开放，站内不直接下载。</p></div></div>
       <div class="news-row"><span class="news-date">12-02</span><div><b>星光咖啡馆 1.2.6 上架，1.1.7 菜单修复</b><p>基础版 1.2.6：完整剧本、菜单下滑修复，需导入器补 CG；1.1.7 完整版也修了菜单下滑。一个包适配全部表型，只留有 CG 版和无 CG 版，不再分圆表 / 胶囊包。</p></div></div>
       <div class="news-row"><span class="news-date">11-28</span><div><b>环上gal 搜索优化</b><p>标题、简介和首页都加上了“环上gal / 环上省见”，方便在必应上搜到本站；补了 sitemap.xml 和 robots.txt。</p></div></div>
@@ -1075,7 +1077,7 @@ a,.btn,button{transition:background-color .2s ease,color .2s ease,opacity .2s ea
   <div class="section">
     <div class="section-head">
       <h2>全部游戏</h2>
-      <p>共 3 款。选择你喜欢的故事。</p>
+      <p>共 5 款。选择你喜欢的故事。</p>
     </div>
     <p class="games-current" id="gamesCurrent"></p>
     <div class="group-label">长篇恋爱</div>
@@ -1084,7 +1086,6 @@ a,.btn,button{transition:background-color .2s ease,color .2s ease,opacity .2s ea
     <div class="game-grid" id="gamesShort"></div>
     <div class="group-label">开发中</div>
     <div class="dev-list card" data-reveal>
-      <div class="dev-row"><b>谜语小丑</b><span>干净版已做好，放在测试页，未正式发布。</span></div>
       <div class="dev-row"><b>魔女的夜宴</b><span>完整版、圆表 / 胶囊版已有，待上架。</span></div>
       <div class="dev-row"><b>GalGod</b><span>完整版已有，圆表 / 胶囊版待定。</span></div>
       <div class="dev-row"><b>星空列车与白的旅行 · ATRI</b><span>候选中，等游戏文件。</span></div>
@@ -1152,7 +1153,6 @@ a,.btn,button{transition:background-color .2s ease,color .2s ease,opacity .2s ea
       <details class="faq-item card" data-reveal><summary>下载完成后如何核对？<span class="chev">▼</span></summary><div class="a">请核对文件大小（字节数）是否与页面标注一致；轻点 MD5 可复制完整值进行比对。如大小不符，说明下载已中断，请重新下载。</div></details>
       <details class="faq-item card" data-reveal><summary>装到 100% 失败 / 黑屏怎么办？<span class="chev">▼</span></summary><div class="a">请先核对文件大小与 MD5，多数情况下是文件未下载完整。确认文件完整后仍失败，请停用小米运动健康后重新安装；请勿连续重复安装。</div></details>
       <details class="faq-item card" data-reveal><summary>干净版可以使用旧存档吗？<span class="chev">▼</span></summary><div class="a">不能。干净版删除了部分剧情，旧存档将失效；安装干净版前，请删除旧存档并重新开始。</div></details>
-      <details class="faq-item card" data-reveal><summary>为什么没有谜语小丑？<span class="chev">▼</span></summary><div class="a">干净版已做好，放在测试页，未正式发布。开发中的游戏见「全部游戏」页底部。</div></details>
     </div>
   </div>
 </section>
@@ -1413,6 +1413,15 @@ var DEVICES = {
 };
 var DEVICE_LABEL = { long: "长表", round: "圆表", capsule: "胶囊表", rw6: "红米 Watch 6" };
 var GAMES = [
+  { id: "riddlejoker", cat: "long-story", title: "谜语小丑", en: "Riddle Joker · YuzuSoft",
+    desc: "柚子社校园恋爱喜剧，全中文。共通线 + 绚濑 / 七海 / 茉优 / 羽月 / 千咲 5 条女主路线及后日谈。", meta: "长篇恋爱 · 5 条路线 · 全中文",
+    cover: "covers/riddlejoker-cover-3x2-v4.jpg", note: "最新发布。完整版 v1.0.39 code 41，需导入器补 CG。全新流光引擎，一个包适配全部表型。只在爱发电购买，站内不直接下载。",
+    files: [
+      { v: "full", d: "long",    label: "手环 9 Pro / 10 Pro · 完整版 v1.0.39", file: "https://ifdian.net/item/7c745858ef1711f1a9fd52540083324c", buy: "https://ifdian.net/item/7c745858ef1711f1a9fd52540083324c", bytes: 9562046, md5: "da3d3661fdb2bc7786b856d1d0095e27" },
+      { v: "full", d: "round",   label: "圆表 466 · 完整版 v1.0.39", file: "https://ifdian.net/item/7c745858ef1711f1a9fd52540083324c", buy: "https://ifdian.net/item/7c745858ef1711f1a9fd52540083324c", bytes: 9562046, md5: "da3d3661fdb2bc7786b856d1d0095e27" },
+      { v: "full", d: "capsule", label: "胶囊 192 · 完整版 v1.0.39", file: "https://ifdian.net/item/7c745858ef1711f1a9fd52540083324c", buy: "https://ifdian.net/item/7c745858ef1711f1a9fd52540083324c", bytes: 9562046, md5: "da3d3661fdb2bc7786b856d1d0095e27" },
+      { v: "full", d: "rw6",     label: "红米 Watch 6 · 完整版 v1.0.39", file: "https://ifdian.net/item/7c745858ef1711f1a9fd52540083324c", buy: "https://ifdian.net/item/7c745858ef1711f1a9fd52540083324c", bytes: 9562046, md5: "da3d3661fdb2bc7786b856d1d0095e27" }
+    ]},
   { id: "amakano3", cat: "long-story", title: "甜蜜女友三", en: "アマカノ3 · Azarashi Soft",
     desc: "甜蜜女友系列第三作，全中文。完整版，含成人内容。", meta: "长篇恋爱 · 全中文 · 完整版",
     cover: "covers/amakano3-title.jpg", note: "最新作品，即将发布。干净版 v1.0.4：导入器之前那个版本。完整版 v1.0.19，需导入器补 CG。全新流光引擎，一个包适配全部表型。只在爱发电购买，暂未开放。",
@@ -1462,14 +1471,6 @@ var GAMES = [
 ];
 /* v59：测试页游戏——不进主站 GAMES，只在测试页出现 */
 var TEST_GAMES = [
-  { id: "riddlejoker", title: "谜语小丑", en: "Riddle Joker · YuzuSoft",
-    desc: "柚子社校园恋爱喜剧，全中文。干净版，成人内容已移除。", meta: "长篇恋爱 · 全中文 · 干净版",
-    cover: "covers/riddlejoker_cover_3x2.jpg",
-    badges: [ { t: "干净版", cls: "blue" }, { t: "测试版", cls: "amber" } ],
-    note: "干净版：成人内容已移除。测试版，未正式发布；未在真机上装机实测。这是加密文件，需要密码解密，密码找群主拿。",
-    files: [
-      { v: "clean", d: "long", label: "手环 9 Pro / 10 Pro · 干净版 v1.0.6", file: "downloads/com.migulu.riddlejoker.release.1.0.6.rpk.enc", bytes: 10341208, md5: "1ad8c458c9d50edc7cd0bb7e66589c93" }
-    ]},
 ];
 function mb(bytes){ return (bytes / 1048576).toFixed(1) + " MB"; }
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
@@ -1823,9 +1824,10 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
     });
   }
   function cardHTML(game, files, browse){
-    var html = '<article class="game card" data-tilt data-spring><div class="game-cover">' + (game.id === "amakano3" ? '<span class="coming-badge">即将发布</span>' : '') + '<img src="' + game.cover + '" alt="' + esc(game.title) + ' 封面" loading="lazy"' + (game.id === "amakano3" ? ' class="cover-fill"' : '') + '></div><div class="game-body">';
+    var html = '<article class="game card" data-tilt data-spring><div class="game-cover">' + (game.id === "amakano3" ? '<span class="coming-badge">即将发布</span>' : (game.id === "riddlejoker" ? '<span class="coming-badge">最新发布</span>' : '')) + '<img src="' + game.cover + '" alt="' + esc(game.title) + ' 封面" loading="lazy"' + (game.id === "amakano3" || game.id === "riddlejoker" ? ' class="cover-fill"' : '') + '></div><div class="game-body">';
     if (game.id === "cafestella"){ html += '<div class="pop-badge">最受欢迎</div>'; }
     if (game.id === "amakano3"){ html += '<div class="pop-badge">即将发布</div>'; }
+    if (game.id === "riddlejoker"){ html += '<div class="pop-badge">最新发布</div>'; }
     html += '<h3>' + esc(game.title) + '</h3><div class="en">' + esc(game.en) + '</div><p class="desc">' + esc(game.desc) + '</p><div class="meta">' + esc(game.meta) + '</div>';
     if (browse){
       var avail = [];
@@ -1900,7 +1902,7 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
     GAMES.forEach(function(g, i){
       var cls = { cafestella: " show-cafe", katawa: " show-katawa", narcissu: " show-mint" }[g.id] || "";
       var w = (g.id === "narcissu") ? 380 : 900;
-      var badge = (g.id === "cafestella") ? '<div class="pop-badge">最受欢迎</div>' : (g.id === "amakano3" ? '<div class="pop-badge">即将发布</div>' : "");
+      var badge = (g.id === "cafestella") ? '<div class="pop-badge">最受欢迎</div>' : (g.id === "amakano3" ? '<div class="pop-badge">即将发布</div>' : (g.id === "riddlejoker" ? '<div class="pop-badge">最新发布</div>' : ""));
       html += '<section class="showcase' + cls + '" data-reveal>'
         + badge
         + '<h2>' + esc(g.title) + '</h2>'
@@ -2005,7 +2007,7 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
     armImgLoading(document.getElementById("view-test"));
   }
   /* 苹果式比较表：机型与游戏，全部从 DATA 现算，不写死数字 */
-  var ROUTES = { cafestella: "共通线 + 5 条路线及后日谈", katawa: "共通线 + 5 条路线", narcissu: "单线" };
+  var ROUTES = { cafestella: "共通线 + 5 条路线及后日谈", katawa: "共通线 + 5 条路线", narcissu: "单线", riddlerjoker: "共通线 + 5 条路线及后日谈" };
   function renderCompare(){
     var order = ["long", "round", "capsule", "rw6"];
     var dHtml = '<tr><th></th>';
