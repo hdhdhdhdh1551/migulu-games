@@ -32,6 +32,7 @@
 /* ============ v96（流光引擎页也要一笔画你好：菜单里流光引擎页头加一个同样的多语言一笔画问候语（第一句你好，第二句日语），笔是苹果蓝；问候语逻辑改成两处共用，各转各的，首页那个点开始后照样停；其余不动） ============ */
 /* ============ v97（试玩也要一笔画你好：流光引擎页的试玩先出一笔画多语言你好（整框盖住，点一下进剧情，再玩一次回到你好），只在你好显示时轮换；其余不动） ============ */
 /* ============ v98（谜语小丑上架主页：主站新增 Riddle Joker 放第一位，完整版 v1.0.39 code 41，爱发电购买（购买链接已通，不锁住）；测试页删谜语小丑；FAQ 删“为什么没有谜语小丑”；开发中删谜语小丑；新闻加一条；其余不动） ============ */
+/* ============ v99（付费下载指引：谜语小丑、甜蜜女友三的购买按钮下方加“购买后请在 AstroBox 内下载安装”；新闻加一条；其余不动） ============ */
 /* ============ v59（新增测试页：谜语小丑干净版 + 甜蜜女友三 debug 测试版，仅供测试，未正式发布） ============ */
 /* ============ v60（布局收紧 + 修逻辑 bug：间距节奏统一、奇数展示卡占满一行、长标题不换行、切页瞬间回顶、Hero 收缩改 CSS 过渡、图片占位每次渲染都装、QQ 数字校验、版本切换存档、删死 Observer） ============ */
 /* ============ v21（3D 模表试玩：可旋转模型 + 表盘上能玩一小段） ============ */
@@ -998,6 +999,7 @@ a,.btn,button{transition:background-color .2s ease,color .2s ease,opacity .2s ea
       <p>新版本与新机型，第一时间在这里。</p>
     </div>
     <div class="news-list card" data-reveal>
+      <div class="news-row"><span class="news-date">12-04</span><div><b>付费游戏加上下载指引</b><p>谜语小丑、甜蜜女友三都是爱发电购买，付完款后请在 AstroBox 内下载安装，站内不直接下载。</p></div></div>
       <div class="news-row"><span class="news-date">12-04</span><div><b>谜语小丑上架（爱发电购买）</b><p>最新发布，放首页第一位。完整版 v1.0.39 code 41，全新流光引擎，一个包适配全部表型，需导入器补 CG。只在爱发电购买，站内不直接下载。</p></div></div>
       <div class="news-row"><span class="news-date">12-02</span><div><b>甜蜜女友三上架（爱发电购买）</b><p>最新作品，即将发布，放首页第一位。干净版 v1.0.4 是导入器之前那个版本；完整版 v1.0.19，全新流光引擎，一个包适配全部表型。只在爱发电购买，暂未开放，站内不直接下载。</p></div></div>
       <div class="news-row"><span class="news-date">12-02</span><div><b>星光咖啡馆 1.2.6 上架，1.1.7 菜单修复</b><p>基础版 1.2.6：完整剧本、菜单下滑修复，需导入器补 CG；1.1.7 完整版也修了菜单下滑。一个包适配全部表型，只留有 CG 版和无 CG 版，不再分圆表 / 胶囊包。</p></div></div>
@@ -1824,6 +1826,7 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
     });
   }
   function cardHTML(game, files, browse){
+    var buyHint = '<div style="text-align:center;margin-top:8px;font-size:13px;color:var(--ink2)">购买后请在 AstroBox 内下载安装</div>';
     var html = '<article class="game card" data-tilt data-spring><div class="game-cover">' + (game.id === "amakano3" ? '<span class="coming-badge">即将发布</span>' : (game.id === "riddlejoker" ? '<span class="coming-badge">最新发布</span>' : '')) + '<img src="' + game.cover + '" alt="' + esc(game.title) + ' 封面" loading="lazy"' + (game.id === "amakano3" || game.id === "riddlejoker" ? ' class="cover-fill"' : '') + '></div><div class="game-body">';
     if (game.id === "cafestella"){ html += '<div class="pop-badge">最受欢迎</div>'; }
     if (game.id === "amakano3"){ html += '<div class="pop-badge">即将发布</div>'; }
@@ -1846,6 +1849,7 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
           } else {
             html += '<button class="dl-btn" data-spring data-oneclick data-file="' + cm.file + '" data-fname="' + cm.file.split("/").pop() + '" data-bytes="' + cm.bytes + '">一键安装</button>';
           }
+          if (cm.buy){ html += buyHint; }
           if (cur.length > 1){
             var cm2 = cur[1];
             var liteName = (cm2.label.split("·")[1] || cm2.label).trim();
@@ -1870,8 +1874,8 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
       var main = files[0];
       html += '<div class="dl-main"><div class="dl-label">' + esc(main.label) + '</div><div class="dl-size">' + mb(main.bytes) + ' · ' + main.bytes.toLocaleString("en-US") + ' 字节</div>';
       if (main.buy){
-        if (main.locked){ html += '<button class="dl-btn" disabled>购买（暂未开放）</button></div>'; }
-        else { html += '<a class="dl-btn" href="' + main.buy + '" target="_blank" rel="noopener" data-spring>购买</a></div>'; }
+        if (main.locked){ html += '<button class="dl-btn" disabled>购买（暂未开放）</button>' + buyHint + '</div>'; }
+        else { html += '<a class="dl-btn" href="' + main.buy + '" target="_blank" rel="noopener" data-spring>购买</a>' + buyHint + '</div>'; }
       } else {
         html += '<button class="dl-btn" data-spring data-oneclick data-file="' + main.file + '" data-fname="' + main.file.split("/").pop() + '" data-bytes="' + main.bytes + '">一键安装</button></div>';
       }
