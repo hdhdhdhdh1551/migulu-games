@@ -33,6 +33,7 @@
 /* ============ v97（试玩也要一笔画你好：流光引擎页的试玩先出一笔画多语言你好（整框盖住，点一下进剧情，再玩一次回到你好），只在你好显示时轮换；其余不动） ============ */
 /* ============ v98（谜语小丑上架主页：主站新增 Riddle Joker 放第一位，完整版 v1.0.39 code 41，爱发电购买（购买链接已通，不锁住）；测试页删谜语小丑；FAQ 删“为什么没有谜语小丑”；开发中删谜语小丑；新闻加一条；其余不动） ============ */
 /* ============ v99（付费下载指引：谜语小丑、甜蜜女友三的购买按钮下方加“购买后请在 AstroBox 内下载安装”；新闻加一条；其余不动） ============ */
+/* ============ v100（新增 CG 导入器安卓版页面：安卓 CG 导入器 v1.0.6 介绍 + 直接下载；导航、首页卡片、新闻同步；其余不动） ============ */
 /* ============ v59（新增测试页：谜语小丑干净版 + 甜蜜女友三 debug 测试版，仅供测试，未正式发布） ============ */
 /* ============ v60（布局收紧 + 修逻辑 bug：间距节奏统一、奇数展示卡占满一行、长标题不换行、切页瞬间回顶、Hero 收缩改 CSS 过渡、图片占位每次渲染都装、QQ 数字校验、版本切换存档、删死 Observer） ============ */
 /* ============ v21（3D 模表试玩：可旋转模型 + 表盘上能玩一小段） ============ */
@@ -845,6 +846,7 @@ a,.btn,button{transition:background-color .2s ease,color .2s ease,opacity .2s ea
     <button data-go="compare" data-nav="compare">比较</button>
     <button data-go="engine" data-nav="engine">流光引擎</button>
     <button data-go="flowos" data-nav="flowos">流OS</button>
+    <button data-go="cgimporter" data-nav="cgimporter">CG 导入器</button>
   </div>
   <button class="theme-btn" id="themeBtn" data-spring>深色</button>
   <button class="theme-btn" data-share data-spring>分享</button>
@@ -947,6 +949,11 @@ a,.btn,button{transition:background-color .2s ease,color .2s ease,opacity .2s ea
         <p>5 款游戏</p>
         <span class="home-tile-go">浏览全部 ›</span>
       </div>
+      <div class="home-tile home-tile-games" data-go="cgimporter" data-spring>
+        <b>CG 导入器</b>
+        <p>安卓 App · 1,926 张 CG</p>
+        <span class="home-tile-go">去看看 ›</span>
+      </div>
     </div>
     <p class="eng-demo-hint">点一下右上角流OS的盒子，开盖看看</p>
   </section>
@@ -999,6 +1006,7 @@ a,.btn,button{transition:background-color .2s ease,color .2s ease,opacity .2s ea
       <p>新版本与新机型，第一时间在这里。</p>
     </div>
     <div class="news-list card" data-reveal>
+      <div class="news-row"><span class="news-date">12-05</span><div><b>CG 导入器安卓版上架</b><p>安卓 App，一次导进三款游戏的 CG：甜蜜女友三 1,282 张、星光咖啡馆 415 张、谜语小丑 229 张。直接下载安装。</p></div></div>
       <div class="news-row"><span class="news-date">12-04</span><div><b>付费游戏加上下载指引</b><p>谜语小丑、甜蜜女友三都是爱发电购买，付完款后请在 AstroBox 内下载安装，站内不直接下载。</p></div></div>
       <div class="news-row"><span class="news-date">12-04</span><div><b>谜语小丑上架（爱发电购买）</b><p>最新发布，放首页第一位。完整版 v1.0.39 code 41，全新流光引擎，一个包适配全部表型，需导入器补 CG。只在爱发电购买，站内不直接下载。</p></div></div>
       <div class="news-row"><span class="news-date">12-02</span><div><b>甜蜜女友三上架（爱发电购买）</b><p>最新作品，即将发布，放首页第一位。干净版 v1.0.4 是导入器之前那个版本；完整版 v1.0.19，全新流光引擎，一个包适配全部表型。只在爱发电购买，暂未开放，站内不直接下载。</p></div></div>
@@ -1309,6 +1317,42 @@ a,.btn,button{transition:background-color .2s ease,color .2s ease,opacity .2s ea
     </div>
     <div class="eng-cta" data-reveal>
       <a class="btn btn-blue" href="downloads/flowos-v8.html" download="flowos-v8.html" data-spring style="text-decoration:none">下载流OS v8 ›</a>
+      <button class="btn btn-link" data-go="about" data-spring>加入 QQ 群 ›</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= CG IMPORTER ================= -->
+<section class="view" id="view-cgimporter">
+  <div class="section">
+    <div class="section-head"><h2>CG 导入器</h2><p>安卓 App，把 CG 导进手环里的干净版游戏。</p></div>
+
+    <div class="group-label">它能做什么</div>
+    <div class="steps">
+      <div class="step card" data-reveal><div class="num">1</div><h4>先装干净版</h4><p>手环上先装好干净版基础包（无 CG 版），打开一次。</p></div>
+      <div class="step card" data-reveal><div class="num">2</div><h4>手机上选包</h4><p>打开 CG 导入器，选游戏、选要导的 CG 包，一键导入。</p></div>
+      <div class="step card" data-reveal><div class="num">3</div><h4>手环上看 CG</h4><p>导入完成后，回到手环游戏，剧情里的 CG 就全了。</p></div>
+    </div>
+
+    <div class="group-label">支持的游戏 · 共 1,926 张 CG</div>
+    <div class="news-list card" data-reveal>
+      <div class="news-row"><span class="news-date">甜蜜女友三</span><div><b>1,282 张 · 7 个包</b><p>诗樱线 155、小夜线 162、栞线 161、灯线 153、怜线 144、差分・共通 301、SD・其他 206。</p></div></div>
+      <div class="news-row"><span class="news-date">星光咖啡馆</span><div><b>415 张 · 7 个包</b><p>共通线序章 - 第 4 章、夏目线、墨染希线、爱衣线、凉音线、栞那线、后日谈五线合集。</p></div></div>
+      <div class="news-row"><span class="news-date">谜语小丑</span><div><b>229 张 · 4 个包</b><p>CG 包一 82、CG 包二 70、CG 包三 59、CG 包四 18。</p></div></div>
+    </div>
+
+    <div class="group-label">下载</div>
+    <div class="card" data-reveal>
+      <div class="news-row"><span class="news-date">v1.0.6</span><div><b>CG 导入器 · 安卓版</b><p>包名 com.migulu.cgimporter。CGImporter_1.0.6.apk · 19,683,103 字节 · MD5 8ba24d2de45d4010dd6034cc64697964。</p></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;padding:14px 0 4px">
+        <a class="btn btn-blue" href="downloads/CGImporter_1.0.6.apk" download data-spring style="text-decoration:none">下载 APK ›</a>
+      </div>
+    </div>
+    <div class="warn" data-reveal>直接下载 .apk 安装。安装前请核对文件大小与 MD5。导入器本身不含游戏本体，需先装干净版基础包。</div>
+
+    <div class="eng-cta" data-reveal>
+      <button class="btn btn-blue" data-go="games" data-spring>下载游戏 ›</button>
       <button class="btn btn-link" data-go="about" data-spring>加入 QQ 群 ›</button>
     </div>
   </div>
@@ -1628,7 +1672,7 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
     }
   }
 
-  var VIEWS = { home: "view-home", device: "view-device", games: "view-games", test: "view-test", compare: "view-compare", install: "view-install", faq: "view-faq", about: "view-about", engine: "view-engine", flowos: "view-flowos" };
+  var VIEWS = { home: "view-home", device: "view-device", games: "view-games", test: "view-test", compare: "view-compare", install: "view-install", faq: "view-faq", about: "view-about", engine: "view-engine", flowos: "view-flowos", cgimporter: "view-cgimporter" };
   var curView = { key: "home", device: null };
   /* v55：切页转圈——每次切到不同页面，都盖 450 毫秒苹果转圈环再露出新页面；首次打开不闪（整页加载圈已经盖着了）。 */
   var viewLoaderTimer = null;
